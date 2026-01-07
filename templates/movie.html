@@ -1,0 +1,99 @@
+{% extends "base.html" %}
+{% block title %}{{ movie.title }} - Movie Details{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="row d-flex flex-wrap align-items-start">
+
+        <div class="col-12 col-md-4 d-flex flex-column align-items-center align-items-md-start mb-4">
+
+            <h1 class="mb-3 text-dark-teal text-center text-md-start">{{ movie.title }}</h1>
+
+            <div style="width: 300px; max-height: 400px; overflow: hidden; margin-bottom: 20px; border-radius: 0.5rem; border: 1px solid #ccc;">
+                {% if movie.poster_url %}
+                    <img src="{{ movie.poster_url }}"
+                         class="img-fluid rounded shadow-sm"
+                         alt="{{ movie.title }} Poster"
+                         style="width: 100%; height: auto; object-fit: cover;"
+                         onerror="this.onerror=null; this.src='{{ url_for('static', filename='placeholder.png') }}'; this.closest('div').style.display='none'; this.closest('div').insertAdjacentHTML('afterend', '<div class=&quot;border p-5 rounded bg-light d-flex align-items-center justify-content-center&quot; style=&quot;height: 400px; width: 300px;&quot;><p class=&quot;text-muted mb-0&quot;>Poster not found</p></div>');">
+                {% else %}
+                    <div class="border p-5 rounded bg-light d-flex align-items-center justify-content-center" style="height: 400px; width: 300px;">
+                        <p class="text-muted mb-0">No Poster Available</p>
+                    </div>
+                {% endif %}
+            </div>
+
+            <form method="POST" action="{{ url_for('recommend_route') }}" class="mt-4 w-100" style="max-width: 300px;">
+                <input type="hidden" name="title" value="{{ movie.title }}">
+                <button type="submit" class="btn btn-warning btn-lg w-100">✨ Get Recommendations</button>
+            </form>
+        </div>
+
+        <div class="col-12 col-md-8">
+
+            <div class="rating-display mb-4">
+                {% if avg_rating is not none and avg_rating > 0 %}
+                    <p class="mb-1 text-muted">Community Average Rating:</p>
+                    <span class="rating-score">{{ "%.1f" | format(avg_rating) }}</span> / 10
+                    <small class="text-muted ms-2">(Based on user ratings)</small>
+                {% else %}
+                    <p class="mb-0 text-muted">No community ratings yet. Be the first!</p>
+                {% endif %}
+            </div>
+
+            <h2 class="text-dark-teal">Overview</h2>
+            <p>{{ movie.overview if movie.overview else 'No overview available.' }}</p>
+
+            <hr>
+
+            <h3 class="text-dark-teal">Cast & Crew</h3>
+            <div class="row">
+                <div class="col-12 mb-3">
+                    <strong>Cast:</strong>
+                    <p class="text-secondary">{{ movie.cast if movie.cast else 'N/A' }}</p>
+                </div>
+                <div class="col-12">
+                    <strong>Crew (Director):</strong>
+                    <p class="text-secondary">{{ movie.crew if movie.crew else 'N/A' }}</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <h3 class="text-dark-teal">Your Actions</h3>
+            {% if current_user.is_authenticated %}
+
+                <form method="POST" action="{{ url_for('movie_page', movie_id=movie.id) }}" class="mb-4 d-inline-block me-4">
+                    <input type="hidden" name="toggle_fav" value="1">
+                    {% if is_fav %}
+                        <button type="submit" class="btn btn-danger btn-lg">❤️ Remove from Favorites</button>
+                    {% else %}
+                        <button type="submit" class="btn btn-outline-primary btn-lg">🤍 Add to Favorites</button>
+                    {% endif %}
+                </form>
+
+                <div class="d-inline-block">
+                    <form method="POST" action="{{ url_for('movie_page', movie_id=movie.id) }}" class="d-flex align-items-center bg-light p-3 rounded shadow-sm">
+                        <label for="rating" class="me-3 fs-5">Rate this Movie (1-10):</label>
+                        <input type="number" id="rating" name="rating" min="1" max="10"
+                               value="{{ user_rating if user_rating else '' }}"
+                               class="form-control me-2" style="width: 100px; font-size: 1.2rem;" required>
+                        <button type="submit" class="btn btn-success">Save</button>
+                    </form>
+                    {% if user_rating %}
+                        <small class="text-success mt-1 d-block">✅ You previously rated this: <strong>{{ user_rating }}/10</strong></small>
+                    {% endif %}
+                </div>
+
+            {% else %}
+                <div class="alert alert-info">
+                    <a href="{{ url_for('login') }}">Login</a> to rate this movie or add it to your favorites.
+                </div>
+            {% endif %}
+
+        </div>
+
+    </div>
+</div>
+{% endblock content %}

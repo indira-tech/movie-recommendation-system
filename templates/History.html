@@ -1,0 +1,22 @@
+{% extends 'base.html' %}
+{% block title %}Search History{% endblock %}
+{% block content %}
+<div class="card p-4">
+  <h3 class="fw-bold text-danger mb-3">Your Search History</h3>
+  {% if history %}
+    <ul class="list-group">
+      {% for h in history %}
+        <li class="list-group-item d-flex justify-content-between align-items-center">
+          {{ h.query }}
+          {% if h.movie %}
+            <img src="{{ h.movie.poster_url }}" alt="{{ h.query }}" class="img-fluid" style="max-height:50px;"/>
+          {% endif %}
+          <small class="text-muted">{{ h.created_at.strftime('%Y-%m-%d %H:%M') }}</small>
+        </li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="text-muted">No searches yet.</p>
+  {% endif %}
+</div>
+{% endblock %}

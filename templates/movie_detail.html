@@ -1,0 +1,70 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="card p-4 text-center">
+  <h3 class="fw-bold text-danger mb-3">{{ movie.title }}</h3>
+
+  <!-- Poster -->
+  <img src="{{ movie.poster_url }}" alt="{{ movie.title }}" class="movie-poster mb-3" style="max-width: 300px; border-radius: 10px;"/>
+
+  <!-- Overview -->
+  {% if movie.overview %}
+  <div class="mt-3 text-start">
+    <h5 class="fw-bold text-primary">🎬 Overview</h5>
+    <p class="text-light bg-dark p-3 rounded">{{ movie.overview }}</p>
+  </div>
+  {% endif %}
+
+  <!-- Cast & Crew -->
+  <div class="row mt-4 text-start">
+    {% if movie.cast %}
+    <div class="col-md-6">
+      <h5 class="fw-bold text-success">👨‍🎤 Cast</h5>
+      <ul class="list-group list-group-flush">
+        {% for member in movie.cast.split(',') %}
+        <li class="list-group-item bg-transparent text-light border-secondary">{{ member.strip() }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+
+    {% if movie.crew %}
+    <div class="col-md-6">
+      <h5 class="fw-bold text-warning">🎥 Crew</h5>
+      <ul class="list-group list-group-flush">
+        {% for member in movie.crew.split(',') %}
+        <li class="list-group-item bg-transparent text-light border-secondary">{{ member.strip() }}</li>
+        {% endfor %}
+      </ul>
+    </div>
+    {% endif %}
+  </div>
+
+  <hr/>
+  <h5>Recommended Movies</h5>
+  <p><small class="text-muted">Based on content similarity</small></p>
+  <ul id="recs" class="list-group list-group-flush"></ul>
+</div>
+
+<script>
+  async function loadRecs() {
+    const resp = await fetch('/recommend', {
+      method: 'POST',
+      headers: {'Content-Type':'application/x-www-form-urlencoded'},
+      body: 'title=' + encodeURIComponent("{{ movie.title }}")
+    });
+    const text = await resp.text();
+    const parser = new DOMParser();
+    const doc = parser.parseFromString(text, 'text/html');
+    const listItems = doc.querySelectorAll('li');
+    const ul = document.getElementById('recs');
+    ul.innerHTML = '';
+    listItems.forEach(li => {
+      const li2 = document.createElement('li');
+      li2.className = 'list-group-item';
+      li2.innerHTML = li.innerHTML;
+      ul.appendChild(li2);
+    });
+  }
+  loadRecs();
+</script>
+{% endblock %}

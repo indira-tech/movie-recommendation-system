@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+
+    {% if is_locked %}
+        <div class="row justify-content-center text-center">
+            <div class="col-md-10">
+                <div class="card shadow-lg welcome-hero">
+                    <h1 class="display-3 text-dark-teal mb-4">
+                        <i class="fas fa-magic me-3"></i>Welcome to Movie Recommender System!
+                    </h1>
+                    <blockquote class="blockquote mb-4">
+                        <p class="mb-0 fs-4 welcome-quote">
+                            "Cinema is a mirror in which we often see ourselves."
+                        </p>
+                        <footer class="blockquote-footer mt-2">Alejandro González Iñárritu</footer>
+                    </blockquote>
+                    <hr class="my-4">
+                    <p class="fs-5 text-dark-teal">
+                        **Log in** or **Register** to unlock personalized movie recommendations, search features, and user ratings.
+                    </p>
+                    <div class="mt-4">
+    <a href="{{ url_for('login') }}"
+       class="btn btn-lg me-3 shadow-sm fw-bold"
+       style="background-color:#0b63d6; color:white;">
+        <i class="fas fa-sign-in-alt me-2"></i> Log In
+    </a>
+
+    <a href="{{ url_for('register') }}"
+       class="btn btn-lg shadow-sm fw-bold"
+       style="background-color:#ffb703; color:black;">
+        <i class="fas fa-user-plus me-2"></i> Register
+    </a>
+</div>
+
+                </div>
+            </div>
+        </div>
+
+    {% else %}
+        <div class="row">
+
+            <div class="col-md-8">
+                <h1 class="text-dark-teal mb-4"><i class="fas fa-search me-2"></i>Movie Search & Recommendation</h1>
+
+                <form action="{{ url_for('index') }}" method="GET" class="mb-5 shadow-lg p-4 rounded bg-white">
+                    <div class="input-group input-group-lg">
+                        <input type="text" name="q" class="form-control" placeholder="Search for a movie title..." value="{{ query }}">
+                        <button class="btn btn-primary" type="submit"><i class="fas fa-search"></i> Search</button>
+                    </div>
+                </form>
+
+                <h3 class="text-dark-teal mb-3 mt-5"><i class="fas fa-star me-2"></i>Content-Based Recommendation</h3>
+                <form action="{{ url_for('recommend_route') }}" method="POST" class="mb-5 shadow-sm p-3 rounded bg-light">
+                    <div class="input-group">
+                        <input type="text" name="title" class="form-control" placeholder="Enter a movie title to get 5 recommendations..." required>
+                        <button class="btn btn-warning" type="submit"><i class="fas fa-rocket"></i> Get 5 Recs</button>
+                    </div>
+                </form>
+
+                {% if query %}
+                    <h2 class="text-dark-teal mb-3">
+                        Results for: <span class="text-secondary">"{{ query }}"</span>
+                        <small class="fs-6 text-muted">({{ total_count }} found)</small>
+                    </h2>
+
+                    {% if results %}
+                        <ul class="list-group list-group-flush shadow-sm">
+                            {% for movie in results %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center search-result-item">
+                                    <span class="fs-5 text-dark-teal">{{ movie.title }}</span>
+                                    <a href="{{ url_for('movie_page', movie_id=movie.id) }}" class="btn btn-sm btn-outline-primary">
+                                        View Details <i class="fas fa-chevron-right ms-1"></i>
+                                    </a>
+                                </li>
+                            {% endfor %}
+                        </ul>
+
+                        {% if current_count < total_count and not show_all %}
+                            <div class="text-center mt-3">
+                                <a href="{{ url_for('index', q=query, all_results=1) }}" class="btn btn-primary btn-sm shadow-sm">
+                                    Show All {{ total_count }} Results (Max 50)
+                                </a>
+                            </div>
+                        {% elif show_all and total_count > 5 %}
+                            <div class="text-center mt-3">
+                                <span class="text-muted">Showing all {{ current_count }} results.</span>
+                            </div>
+                        {% endif %}
+
+                    {% else %}
+                        <div class="alert alert-info">No movies found matching your search.</div>
+                    {% endif %}
+                {% endif %}
+
+            </div>
+
+            <div class="col-md-4">
+                <div class="card shadow-sm">
+                    <div class="card-header bg-light text-dark-teal">
+                        <h4 class="mb-0"><i class="fas fa-history me-2"></i>Recent Searches</h4>
+                    </div>
+                    <ul class="list-group list-group-flush">
+                        {% if history %}
+                            {% for item in history %}
+                                <li class="list-group-item d-flex justify-content-between align-items-center">
+                                    <a href="{{ url_for('index', q=item.query) }}" class="text-dark-teal text-decoration-none">{{ item.query }}</a>
+                                    <small class="text-muted">{{ item.created_at.strftime('%H:%M') }}</small>
+                                </li>
+                            {% endfor %}
+                        {% else %}
+                            <li class="list-group-item text-muted">No history yet. Start searching!</li>
+                        {% endif %}
+                    </ul>
+                    <div class="card-footer text-center">
+                        <a href="{{ url_for('profile') }}" class="btn btn-sm btn-outline-secondary">View Profile</a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    {% endif %}
+</div>
+{% endblock content %}

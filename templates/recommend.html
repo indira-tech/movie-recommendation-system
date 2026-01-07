@@ -1,0 +1,76 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container mt-5">
+
+    <div class="card shadow-lg p-4 mb-4 bg-primary text-white">
+        <h1 class="card-title text-white mb-0">✨ Movie Recommendations</h1>
+        {% if movie %}
+            <p class="card-text fs-5">
+                Top 5 recommendations based on the content of:
+                <strong class="text-warning">{{ movie.title }}</strong>
+            </p>
+        {% else %}
+             <p class="card-text fs-5">
+                Top 5 recommendations for your query:
+                <strong class="text-warning">{{ title }}</strong>
+            </p>
+        {% endif %}
+    </div>
+
+    {% if recs %}
+        <h2 class="text-dark-teal mb-4">Your Top {{ recs|length }} Matches:</h2>
+
+        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-4 g-4">
+            {% for rec in recs %}
+            <div class="col">
+                <div class="card h-100 shadow-sm border-0 recommendation-card text-center">
+
+                    <span class="badge bg-warning text-dark position-absolute top-0 start-0 m-2 fs-5 px-3 py-2 rounded-pill">
+                        #{{ loop.index }}
+                    </span>
+
+                    <div class="d-flex justify-content-center pt-3 pb-2" style="height: 250px;">
+                        <a href="{{ url_for('movie_page', movie_id=rec.id) }}">
+                            {% if rec.poster_url %}
+                                <img src="{{ rec.poster_url }}" class="card-img-top" alt="{{ rec.title }} Poster"
+                                     style="max-height: 100%; width: auto; object-fit: cover; border-radius: 0.5rem;"
+                                     onerror="this.onerror=null; this.src='{{ url_for('static', filename='placeholder.png') }}';">
+                            {% else %}
+                                <div class="bg-light d-flex align-items-center justify-content-center" style="height: 100%; width: 150px; border: 1px dashed #ccc; border-radius: 0.5rem;">
+                                    <i class="fas fa-image text-muted fs-3"></i>
+                                </div>
+                            {% endif %}
+                        </a>
+                    </div>
+
+                    <div class="card-body d-flex flex-column pt-0">
+                        <h4 class="card-title mt-2 mb-3 fs-5 text-dark-teal fw-bold">
+                            <a href="{{ url_for('movie_page', movie_id=rec.id) }}" class="text-decoration-none text-dark-teal">
+                                {{ rec.title }}
+                            </a>
+                        </h4>
+
+                        <div class="mt-auto">
+                             <a href="{{ url_for('movie_page', movie_id=rec.id) }}" class="btn btn-outline-primary w-100 btn-sm">
+                                View Details & Rate
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+
+    {% else %}
+        <div class="alert alert-warning" role="alert">
+            We could not find any relevant recommendations for "{{ title }}". Please try searching for a different movie!
+        </div>
+    {% endif %}
+
+    <div class="text-center mt-5">
+        <a href="{{ url_for('index') }}" class="btn btn-secondary btn-lg">← Back to Search</a>
+    </div>
+
+</div>
+{% endblock content %}

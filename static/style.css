@@ -1,0 +1,136 @@
+/* style.css */
+
+/* --- COLOR PALETTE ---
+   Primary: #17a2b8 (Teal/Cyan)
+   Secondary/Accent: #ffc107 (Gold/Warning)
+   Text: #343a40 (Dark Gray)
+   Background: #f8f9fa (Light Gray)
+*/
+
+body {
+    background-color: #f8f9fa;
+    color: #343a40; /* Slightly richer dark text */
+    font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+}
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    color: #17a2b8; /* Teal/Cyan Primary color */
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    font-weight: 700; /* Bolder headings */
+}
+
+/* Containers and Cards */
+.card, .shadow-sm, .shadow-lg {
+    border: 1px solid #e0e6ed;
+    border-radius: 0.75rem; /* More rounded corners */
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+/* Enhanced Shadows */
+.shadow-lg {
+    box-shadow: 0 1rem 3rem rgba(0, 0, 0, 0.175) !important;
+}
+
+/* Navigation Bar */
+.navbar {
+    background-color: #17a2b8; /* Teal Navbar */
+    box-shadow: 0 3px 10px rgba(0,0,0,.2);
+}
+.navbar .nav-link, .navbar-brand {
+    color: #ffffff !important;
+    font-weight: 500;
+}
+.navbar .nav-link:hover {
+    color: #ffd27a !important; /* Gold hover */
+}
+
+/* Forms and Inputs */
+.form-control:focus {
+    border-color: #17a2b8;
+    box-shadow: 0 0 0 0.25rem rgba(23, 162, 184, 0.25);
+}
+
+/* Flash Messages */
+.alert {
+    border-left: 5px solid;
+    border-radius: 0.5rem;
+    font-weight: 500;
+}
+
+/* Search Result & List Item Styling */
+.list-group-item {
+    border: none;
+    border-bottom: 1px solid #f0f0f0;
+}
+.list-group-item:hover {
+    background-color: #f0f8ff; /* Subtle blue highlight on hover */
+}
+
+
+/* --- Specific Components --- */
+
+/* Rating Display */
+.rating-display {
+    padding: 20px;
+    border-radius: 0.75rem;
+    background-color: #fffaf0; /* Creamy background */
+    border: 1px solid #ffeeba;
+    border-left: 8px solid #ffc107; /* Thick Gold accent */
+}
+.rating-score {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #ffc107;
+}
+
+/* Welcome Page Hero */
+.welcome-hero {
+    background-color: #ffffff;
+    padding: 60px;
+}
+.welcome-quote {
+    font-style: italic;
+    color: #6c757d;
+}
+
+/* Recommendation Card */
+.recommendation-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 5px solid #17a2b8;
+    overflow: hidden;
+}
+.recommendation-card:hover {
+    transform: translateY(-8px); /* Deeper lift */
+    box-shadow: 0 1rem 2rem rgba(23, 162, 184, 0.3) !important; /* Blue shadow effect */
+}
+
+/* Utility */
+.text-dark-teal {
+    color: #0d6e7f;
+}
+
+/* --- NEW PROFILE ACCENTS --- */
+.text-soft-blue {
+    color: #17a2b8; /* Primary Teal */
+}
+.bg-light-pink {
+    background-color: #fce4ec; /* Light Pink for accents */
+}
+.border-pink {
+    border-color: #f48fb1 !important; /* Medium Pink Border */
+}
+/* Tab Styles */
+.nav-pills .nav-link.active {
+    background-color: #17a2b8 !important; /* Active tab is primary color */
+}
+/* Profile List Styling */
+.profile-list-item {
+    transition: background-color 0.2s ease;
+}
+.profile-list-item:hover {
+    background-color: #e0f7fa; /* Soft hover highlight */
+}
